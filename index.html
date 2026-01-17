@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<title>Уучлалт</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #ba0fae; /* цэнхэр */
+        font-family: Arial, sans-serif;
+    }
+
+    .box {
+        text-align: center;
+        color: rgb(0, 0, 0); /* улаан бичиг */
+        max-width: 600px;
+        position: relative;
+    }
+
+    h2 {
+        margin-bottom: 30px;
+    }
+
+    button {
+        padding: 12px 24px;
+        font-size: 18px;
+        margin: 10px;
+        cursor: pointer;
+        border: none;
+        border-radius: 10px;
+    }
+
+    #yes {
+        background: red;
+        color: white;
+        transition: transform 0.3s;
+    }
+
+    #no {
+        background: white;
+        color: red;
+    }
+
+    #message {
+        margin-top: 30px;
+        font-size: 28px;
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h2>
+        Андийгaa заримдаа үнэхээр зөрүүд байдагт уучлаарай  
+        хоёулаа муудалцаад хаа холдох билээдээ,  
+        намайг уучилсан уу?
+    </h2>
+
+    <button id="yes">Тийм</button>
+    <button id="no">Үгүй</button>
+
+    <div id="message">
+        Ашгүй дээ андаа ❤️<br>
+        Хайртай шүү, ирэхээр чинь уулзна
+    </div>
+</div>
+
+<script>
+let scale = 1;
+
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+const msg = document.getElementById("message");
+
+// ❌ "Үгүй" дарвал → "Тийм" томорно
+noBtn.addEventListener("click", () => {
+    scale += 0.4;
+    yesBtn.style.transform = `scale(${scale})`;
+
+    if (scale > 2) {
+        msg.style.display = "block";
+    }
+});
+
+// ✔ "Тийм" дархад шууд мессеж гарна
+yesBtn.addEventListener("click", () => {
+    msg.style.display = "block";
+});
+</script>
+
+</body>
+</html>
